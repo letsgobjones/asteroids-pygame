@@ -27,7 +27,7 @@ def main():
     asteroid_field = AsteroidField()
 
     Shot.containers = (shots, updatable, drawable)
-    
+   
 
     while True:
         log_state()
@@ -44,6 +44,13 @@ def main():
                 log_event("player_hit")
                 print("Game Over!")
                 sys.exit()
+                
+        for asteroid in asteroids:
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_hit")
+                    asteroid.kill()
+                    shot.kill()
 
         pygame.display.flip()
         dt = clock.tick(60) / 1000
